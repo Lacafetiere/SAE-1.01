@@ -30,7 +30,7 @@ public class Carte{
 	public String toString(){
 		String res = "";
 		if (!this.face){
-			res+="???? -> "+this.nom;
+			res+="??? -> "+this.nom;
 		}else{
 			res+=this.date+" -> "+this.nom;
 		}

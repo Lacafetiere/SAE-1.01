@@ -43,8 +43,8 @@ public class TestCarte {
 		Carte TC = new Carte(test);
 		Carte TCN = new Carte(testN);
 		
-		assertEquals("Probleme de toString avec carte positif", "???? -> Bombe sur Horishima", TC.toString());
-		assertEquals("Probleme de toString avec carte négatif", "???? -> L’invention du papier", TCN.toString());
+		assertEquals("Probleme de toString avec carte positif", "??? -> Bombe sur Horishima", TC.toString());
+		assertEquals("Probleme de toString avec carte négatif", "??? -> L’invention du papier", TCN.toString());
 		
 		TC.setVisible();
 		TCN.setVisible();
