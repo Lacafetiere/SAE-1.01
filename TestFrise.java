@@ -27,12 +27,12 @@ public class TestFrise {
 	public void test_veriferCarteApres(){
 		Frise f = new Frise();
 		f.ajouterCarteTrier(new Carte("Test:1999"));
-		boolean verif = f.veriferCarteApres(new Carte("Test2:2000",0));
+		boolean verif = f.verifierCarteApres(new Carte("Test2:2000"),0);
 		assertEquals("Erreur dans la verification true",true,verif);
 		
 		Frise f2 = new Frise();
 		f2.ajouterCarteTrier(new Carte("Test:1999"));
-		boolean verif2 = f2.veriferCarteApres(new Carte("Test3:1",0));
+		boolean verif2 = f2.verifierCarteApres(new Carte("Test3:1"),0);
 		assertEquals("Erreur dans la verification false",false,verif2);
 	}
 	
@@ -40,12 +40,12 @@ public class TestFrise {
 		Frise f = new Frise();
 		f.ajouterCarteTrier(new Carte("Test:1999"));
 		
-		f.insererCarteApres(new Carte("Test2:2000",0));
+		f.insererCarteApres(new Carte("Test2:2000"),0);
 		assertEquals("Probleme lors de l'ajout correct",2,f.getNbCartes());
 		
 		Frise f2 = new Frise();
 		f2.ajouterCarteTrier(new Carte("Test:1999"));
-		f.insererCarteApres(new Carte("Test3:1",0));
+		f.insererCarteApres(new Carte("Test3:1"),0);
 		assertEquals("Probleme lors de l'ajout raté",1,f.getNbCartes());
 	}
 	
@@ -62,7 +62,7 @@ public class TestFrise {
 		f.ajouterCarteTrier(new Carte("Test2:1500"));
 		
 		assertEquals("Erreur nombre de cartes apres ajout au debut",2,f.getNbCartes());
-		assertEquals("Erreur la carte la plus ancienne n'est pas en premier",1500,f.getCartes()[0].getDate());
+		assertEquals("Erreur la carte la plus ancienne n'est pas en premier",1500,f.getCarte(0).getDate());
 	}
 
 	public void test_ajouterCarteTrier_fin(){
@@ -71,7 +71,7 @@ public class TestFrise {
 		f.ajouterCarteTrier(new Carte("Test2:2020"));
 		
 		assertEquals("Erreur nombre de cartes apres ajout a la fin",2,f.getNbCartes());
-		assertEquals("Erreur la carte la plus recente n'est pas en dernier",2020,f.getCartes()[1].getDate());
+		assertEquals("Erreur la carte la plus recente n'est pas en dernier",2020,f.getCarte(1).getDate());
 	}
 	
 	

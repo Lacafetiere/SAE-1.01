@@ -36,7 +36,7 @@ class Frise{
 	
 	public void ajouterCarteTrier(Carte c){
 		if(this.cartes.length == 0){
-			Cartes[] tab = new Cartes[1];
+			Carte[] tab = new Carte[1];
 			tab[0]=c;
 			this.cartes=tab;
 		}else{
@@ -44,14 +44,14 @@ class Frise{
 			for (int i=0;i<tab.length;i++){
 				if((i==0)&&(c.getDate()<this.cartes[i].getDate())){
 					tab[0]=c;
-					for(a=1;a<tab.length;a++){
+					for(int a=1;a<tab.length;a++){
 						tab[a]=this.cartes[a-1];
 					}
 				}else{
 					if((i==tab.length-1)&&(verifierCarteApres(c,i))){
 						insererCarteApres(c,i);
 					}else{
-						if ((veriferCarteApres(c,i)&& (verifierCarteApres(c,i+1)==false))){
+						if ((verifierCarteApres(c,i)&& (verifierCarteApres(c,i+1)==false))){
 							insererCarteApres(c,i);
 						}	
 					}
