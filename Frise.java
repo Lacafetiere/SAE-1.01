@@ -1,67 +1,110 @@
+/**
+ * Frise chronologique du jeu Timeline.
+ * Les cartes de la frise sont visibles et toujours triées par date croissante
+ * (de la plus ancienne à la plus récente).
+ */
 class Frise{
+	/** Cartes de la frise, triées par date croissante. */
 	private Carte[] cartes;
-	 
+
+	/**
+	 * Construit une frise vide (tableau de 0 carte).
+	 */
 	public Frise(){
 		this.cartes = new Carte[0];
 	}
-	
+
+	/**
+	 * Vérifie, sans rien modifier, si une carte peut être insérée juste derrière
+	 * la place donnée en respectant l'ordre chronologique.
+	 * La carte doit être plus récente que la carte située à la place indiquée
+	 * et plus ancienne que la carte suivante (s'il y en a une).
+	 *
+	 * @param c     la carte à insérer
+	 * @param place l'indice de la carte derrière laquelle on veut insérer c.
+	 *              (-1 signifie "en première position")
+	 * @return true si c peut être insérée derrière place, false sinon
+	 *         (y compris si place est en dehors de la frise)
+	 */
 	public boolean verifierCarteApres(Carte c, int place){
-		if (this.cartes[place].getDate()<c.getDate()){
-			return true;
-		}else{
+		// place hors de la frise : insertion impossible
+		if (place < -1 || place >= this.cartes.length) {
 			return false;
 		}
+		// Est-ce que c est plus récente que la carte à gauche ?
+		boolean apresGauche = (place == -1) || this.cartes[place].getDate() < c.getDate();
+		// Est-ce que c est plus ancienne que la carte à droite ?
+		boolean avantDroite = (place == this.cartes.length - 1) || c.getDate() < this.cartes[place + 1].getDate();
+		return apresGauche && avantDroite;
 	}
 		
+	/**
+	 * Insère une carte juste derrière la place donnée, si l'ordre chronologique
+	 * est respecté (voir {@link #verifierCarteApres(Carte, int)}).
+	 * Si l'insertion est impossible, la frise n'est pas modifiée.
+	 *
+	 * @param c     la carte à insérer
+	 * @param place l'indice de la carte derrière laquelle on insère c.
+	 *              (-1 signifie "en première position")
+	 * @return true si la carte a été insérée, false sinon
+	 */
 	public boolean insererCarteApres(Carte c, int place){
 		if (verifierCarteApres(c, place)){
 			Carte[] tab = new Carte[this.cartes.length+1];
-			for (int i=0;i<tab.length;i++){
-				if (i==place){
-					tab[i]=this.cartes[i];
-					tab[i+1]=c;
-				}
-				if (i>place){
-					tab[i+1]=this.cartes[i];
-				}else{
-					tab[i]=this.cartes[i];
+			// place -1 : c devient la première carte
+			if (place == -1) {
+				tab[0] = c;
+			}
+			for (int i = 0; i < this.cartes.length; i++){
+				// à place : on garde la carte puis on met c juste derrière
+				if (i == place){
+					tab[i] = this.cartes[i];
+					tab[i + 1] = c;
+				// après place : on décale d'une case
+				} else if (i > place){
+					tab[i + 1] = this.cartes[i];
+				// avant place : on garde la même case
+				} else {
+					tab[i] = this.cartes[i];
 				}
 			}
-			this.cartes=tab;
+			this.cartes = tab;
 			return true;
-		}else{
+		} else{
 			return false;
 		}
 	}
 	
-	public void ajouterCarteTrier(Carte c){
-		if(this.cartes.length == 0){
-			Cartes[] tab = new Cartes[1];
-			tab[0]=c;
-			this.cartes=tab;
-		}else{
-			Carte[] tab = new Carte[this.cartes.length+1];
-			for (int i=0;i<tab.length;i++){
-				if((i==0)&&(c.getDate()<this.cartes[i].getDate())){
-					tab[0]=c;
-					for(a=1;a<tab.length;a++){
-						tab[a]=this.cartes[a-1];
-					}
-				}else{
-					if((i==tab.length-1)&&(verifierCarteApres(c,i))){
-						insererCarteApres(c,i);
-					}else{
-						if ((veriferCarteApres(c,i)&& (verifierCarteApres(c,i+1)==false))){
-							insererCarteApres(c,i);
-						}	
-					}
-				}
-			}
-			this.cartes=tab;
+	/**
+	 * Ajoute une carte à la bonne place dans la frise, supposée déjà triée.
+	 * La carte est placée avant la première carte dont la date est supérieure
+	 * ou égale à la sienne, ou à la fin si aucune ne l'est.
+	 *
+	 * @param c la carte à ajouter
+	 */
+	public void ajouterCarteTrie(Carte c) {
+		// pos = nombre de cartes plus anciennes que c
+		int pos = 0;
+		while (pos < this.cartes.length && this.cartes[pos].getDate() < c.getDate()) {
+			pos++;
 		}
+		// nouveau tableau, une case de plus
+		Carte[] tab = new Carte[this.cartes.length + 1];
+		// cartes avant pos
+		System.arraycopy(this.cartes, 0, tab, 0, pos);
+		// c à sa place
+		tab[pos] = c;
+		// cartes après pos, décalées d'une case
+		System.arraycopy(this.cartes, pos, tab, pos + 1, this.cartes.length - pos);
+		this.cartes = tab;
 	}
 	
-	public String toString(){
+	/**
+	 * Affiche la frise : une carte par ligne, avec son numéro.
+	 *
+	 * @return la frise sous forme de texte
+	 */
+	public String toString() {
 		String res = "----------------------------- \n";
 		for (int i=0;i<this.cartes.length;i++){
 			res+=i+". "+"carte("+this.cartes[i].toString()+")\n";
@@ -70,11 +113,22 @@ class Frise{
 		return res;
 	}
 	
-	public int getNbCartes(){
+	/**
+	 * Donne le nombre de cartes de la frise.
+	 *
+	 * @return le nombre de cartes
+	 */
+	public int getNbCartes() {
 		return this.cartes.length;
 	}
 	
-	public Carte getCarte(int pos){
+	/**
+	 * Donne la carte située à une position pos demandée de la frise.
+	 *
+	 * @param pos l'indice de la carte (entre 0 et getNbCartes() - 1)
+	 * @return la carte à la position pos
+	 */
+	public Carte getCarte(int pos) {
 		return this.cartes[pos];
 	}
 }
