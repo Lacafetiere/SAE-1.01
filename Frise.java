@@ -53,11 +53,13 @@ class Frise{
 			Carte[] tab = new Carte[this.cartes.length+1];
 			// place -1 : c devient la première carte
 			if (place == -1) {
+				c.setVisible();
 				tab[0] = c;
 			}
 			for (int i = 0; i < this.cartes.length; i++){
 				// à place : on garde la carte puis on met c juste derrière
 				if (i == place){
+					c.setVisible();
 					tab[i] = this.cartes[i];
 					tab[i + 1] = c;
 				// après place : on décale d'une case
@@ -84,6 +86,7 @@ class Frise{
 	 */
 	public void ajouterCarteTrie(Carte c) {
 		// pos = nombre de cartes plus anciennes que c
+		c.setVisible();
 		int pos = 0;
 		while (pos < this.cartes.length && this.cartes[pos].getDate() < c.getDate()) {
 			pos++;
@@ -105,11 +108,10 @@ class Frise{
 	 * @return la frise sous forme de texte
 	 */
 	public String toString() {
-		String res = "----------------------------- \n";
+		String res = "";
 		for (int i=0;i<this.cartes.length;i++){
 			res+=i+". "+"carte("+this.cartes[i].toString()+")\n";
 		}
-		res +="-----------------------------";
 		return res;
 	}
 	
