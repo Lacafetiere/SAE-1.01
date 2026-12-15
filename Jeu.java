@@ -7,7 +7,7 @@ class Jeu{
 		this.Pioche = new Paquet(Chemin);
 		this.FriseChrono = new Frise();
 		
-		//Ajout d'une carte de la pioche a la frise pour éviter des problèmes
+		//Ajout d'une carte de la pioche à la frise pour éviter des problèmes
 		Carte carte = this.Pioche.piocherHasard();
 		this.FriseChrono.ajouterCarteTrie(carte);
 		this.MainJoueur = new Paquet();

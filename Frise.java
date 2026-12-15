@@ -15,8 +15,8 @@ class Frise{
 	}
 
 	/**
-	 * Vérifie, sans rien modifier, si une carte peut être insérée juste derrière
-	 * la place donnée en respectant l'ordre chronologique.
+	 * Vérifie, sans rien modifier, si c peut être placée juste après la carte d'indice place,
+	 * sans casser l'ordre chronologique
 	 * La carte doit être plus récente que la carte située à la place indiquée
 	 * et plus ancienne que la carte suivante (s'il y en a une).
 	 *

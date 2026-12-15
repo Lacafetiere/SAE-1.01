@@ -1,6 +1,6 @@
 public class Carte{
 	
-	//Inialisation des attribut d'un objet de type Carte
+	//Initialisation des attributs d'un objet de type Carte
 	private String nom;
 	private int date;
 	private boolean face;
@@ -8,13 +8,13 @@ public class Carte{
 	
 	//Constructeur de Carte a l'aide d'un String "<nom>:<date>"
 	public Carte(String carte){
-		this.nom = new String("");
+		this.nom = "";
 		int i = 0;
 		while ((i<carte.length())&&(carte.charAt(i)!=':')){
 			this.nom+=carte.charAt(i);
 			i+=1;
 		}
-		String nb = new String("");
+		String nb = "";
 		if (carte.charAt(i)==':'){
 			i+=1;
 		}
@@ -28,8 +28,8 @@ public class Carte{
 	
 	//Méthode toString
 	public String toString(){
-		String res = new String("");
-		if (this.face==false){
+		String res = "";
+		if (!this.face){
 			res+="???? -> "+this.nom;
 		}else{
 			res+=this.date+" -> "+this.nom;
@@ -47,7 +47,7 @@ public class Carte{
 		return this.date;
 	}
 	
-	//Méthode pour mettre la corte du coté date+nom
+	//Méthode pour mettre la carte du côté date+nom
 	public void setVisible(){
 		this.face=true;
 	}
