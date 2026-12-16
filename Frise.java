@@ -51,7 +51,7 @@ class Frise{
 	public boolean insererCarteApres(Carte c, int place){
 		if (verifierCarteApres(c, place)){
 			Carte[] tab = new Carte[this.cartes.length+1];
-			// place -1 : c devient la première carte
+			// place -1 : c devient la première carte, permet de mettre une carte avant la premiere de la frise
 			if (place == -1) {
 				c.setVisible();
 				tab[0] = c;

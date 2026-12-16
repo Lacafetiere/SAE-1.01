@@ -54,7 +54,7 @@ public class ProgJeu {
 			Carte carteM = jeu.getMainJoueur().getCarte(posM);
 			System.out.println(carteM.toString());
 			
-			System.out.println("Derrière (Aprés/plus récemment) que quelle carte ?");
+			System.out.println("Derrière (Aprés/plus récemment) que quelle carte ? (-1 pour ajouter au début de la frise)");
 			int posF = sc.nextInt();
 			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())) {
                 System.out.println("Position invalide.");

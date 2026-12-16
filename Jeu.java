@@ -10,8 +10,8 @@ class Jeu{
 	private Frise FriseChrono;
 	
 	/**
-	 * Crée une partie : charge la pioche depuis un fichier, met une carte factice
-	 * dans la frise, puis pioche les cartes de la main du joueur.
+	 * Crée une partie : charge la pioche depuis un fichier, met une carte tirée de
+	 * la pioche dans la frise, puis pioche les cartes de la main du joueur.
 	 *
 	 * @param taiMain la taille de la main du joueur
 	 * @param chemin  le chemin du fichier des cartes
@@ -20,8 +20,8 @@ class Jeu{
 		this.Pioche = new Paquet(chemin);
 		this.FriseChrono = new Frise();
 		
-		// Ajout d'une carte de la pioche dummy à la frise pour éviter des problèmes
-		Carte carte = new Carte("Cette carte n'est pas dans le jeu:-9999");
+		// Ajout d'une carte de la pioche à la frise pour éviter des problèmes lors du lancement
+		Carte carte = this.Pioche.piocherHasard();
 		this.FriseChrono.ajouterCarteTrie(carte);
 		this.MainJoueur = new Paquet();
 		for(int i=0; i < taiMain; i++){
