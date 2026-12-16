@@ -13,8 +13,8 @@ class Jeu{
 		this.Pioche = new Paquet(Chemin);
 		this.FriseChrono = new Frise();
 		
-		//Ajout d'une carte de la pioche dummy à la frise pour éviter des problèmes
-		Carte carte = new Carte("Cette carte n'est pas dans le jeu:-9999");
+		//Ajout d'une carte de la pioche à la frise pour éviter des problèmes lors du lancement 
+		Carte carte = this.Pioche.piocherHasard();
 		this.FriseChrono.ajouterCarteTrie(carte);
 		this.MainJoueur = new Paquet();
 		for(int i=0;i<TaiMain;i++){
