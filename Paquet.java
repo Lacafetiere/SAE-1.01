@@ -1,147 +1,171 @@
 import java.util.Random;
 
-class Paquet{
+/**
+ * Paquet de cartes : sert pour la pioche et pour la main du joueur.
+ */
+class Paquet {
 
-	//Attribut du Paquet
+	/** Cartes du paquet. */
 	private Carte[] cartes;
 	
-	//Constructeur Vide
-	public Paquet(){
+	/**
+	 * Crée un paquet vide.
+	 */
+	public Paquet() {
 		this.cartes = new Carte[0];
 	}
 
-	//Constructer a partir d'un tableau de Carte
-	public Paquet(Carte[] c){
-		this.cartes=(Carte[])c.clone();
+	/**
+	 * Crée un paquet à partir d'un tableau de cartes.
+	 *
+	 * @param c les cartes du paquet
+	 */
+	public Paquet(Carte[] c) {
+		this.cartes = c.clone();
 	
 	}
 	
-	//constructeur a partir dui chemin d'un fichier
-	public Paquet(String cheminFichier){
-		//Récupere les données du fichier 
+	/**
+	 * Crée un paquet à partir d'un fichier, une carte par ligne.
+	 *
+	 * @param cheminFichier le chemin du fichier des cartes
+	 */
+	public Paquet(String cheminFichier) {
+		// Récupère les données du fichier
 		LectureFichier f = new LectureFichier(cheminFichier);
 		String[] tab = f.lireFichier();
 		
 		Carte[] temp = new Carte[tab.length];
-		for(int i=0;i<tab.length;i++){
+		for(int i = 0; i < tab.length; i++) {
 			Carte carte = new Carte(tab[i]);
-			temp[i]=carte;
+			temp[i] = carte;
 		}
-		this.cartes=temp;
+		this.cartes = temp;
 	}
 	
-	//Méthode pour obtenir le nombres de carte du paquet
-	public int getNbCartes(){
+	/**
+	 * Donne le nombre de cartes du paquet.
+	 *
+	 * @return le nombre de cartes
+	 */
+	public int getNbCartes() {
 		return this.cartes.length;
 	}
 	
-	//Getter pour obtenir la carte a une certaine place
-	public Carte getCarte(int place){
-		if ((place<=this.getNbCartes()-1)&&(place>=0)){
+	/**
+	 * Donne la carte située à une place du paquet, sans la retirer.
+	 *
+	 * @param place l'indice de la carte (entre 0 et getNbCartes() - 1)
+	 * @return la carte à cette place, ou null si la place n'existe pas
+	 */
+	public Carte getCarte(int place) {
+		if ((place <= this.getNbCartes() - 1) && (place >= 0)) {
 			return this.cartes[place];
-		}else{
+		} else {
 			return null;
 		}
 	}
+
 	
-	/*Fonction d'ajout d'une carte a la fin du paquet
-	*Création d'un nouveau tableau de length=length+1
-	*Ajout des valeurs de l'ancien tableau dans le nouveau
-	*Ajout de la nouvelle valeurs
-	*Attribut cartes prend le nouveau tableau
-	*/
-	
-	public void ajouterCarteFin(Carte c){
-	Carte[] tab = new Carte[this.cartes.length+1];
-	for (int i=0;i<this.cartes.length;i++){
-		tab[i]=this.cartes[i];
+	/**
+	 * Ajoute une carte à la fin du paquet.
+	 *
+	 * @param c la carte à ajouter
+	 */
+	public void ajouterCarteFin(Carte c) {
+	// nouveau tableau, une case de plus
+	Carte[] tab = new Carte[this.cartes.length + 1];
+	// recopie des anciennes cartes
+	for (int i = 0; i < this.cartes.length; i++) {
+		tab[i] = this.cartes[i];
 	}
-	tab[tab.length-1]=c;
-	this.cartes=tab;
+	// la nouvelle carte à la fin
+	tab[tab.length - 1] = c;
+	// cartes prend le nouveau tableau
+	this.cartes = tab;
 	}
 	
-	/*Fonction de retrait d'une carte a une place dite
-	*vérification que la place est dans le tableau d'origine
-	*Création d'un nouveau tableau de length=length-1
-	*Ajout des valeurs de l'ancien tableau dans le nouveau
-	*vérifiaction que on prend pas la carte de la place
-	*Ajout de la nouvelle valeurs
-	*Si on est au dessus de la place dite, on ajoute a la place i-1
-	*Attribut cartes prend le nouveau tableau
-	*Renvoie la carte enlevé
-	*/
-	
-	public Carte retirerCarte(int place){
-		if ((place>=this.cartes.length)||(place<0)){
+	/**
+	 * Retire la carte située à une place demandée du paquet.
+	 *
+	 * @param place l'indice de la carte à retirer
+	 * @return la carte retirée, ou null si la place n'existe pas
+	 */
+	public Carte retirerCarte(int place) {
+		// place invalide : rien à retirer
+		if ((place >= this.cartes.length)||(place < 0)){
 			return null;
 		}
-		Carte[] tab = new Carte[this.cartes.length-1];
-		for (int i=0;i<this.cartes.length;i++){
-			if (i!=place){
-				if (i>place){
-					tab[i-1]=this.cartes[i];
-				}else{
-					tab[i]=this.cartes[i];
-				}
-			}
+		// nouveau tableau, une case de moins
+		Carte[] tab = new Carte[this.cartes.length - 1];
+		// cartes avant place, inchangées
+		for (int i = 0; i < place; i++) {
+			tab[i] = this.cartes[i];
 		}
+		// cartes après place, reculées d'une case
+		for (int i = place + 1; i < this.cartes.length; i++) {
+			tab[i - 1] = this.cartes[i];
+		}
+		// on garde la carte retirée pour la renvoyer
 		Carte carte = this.cartes[place];
-		this.cartes=tab;
+		this.cartes = tab;
 		return carte;
 	}
 	
-	//Méthode toString
-	public String toString(){
+	/**
+	 * Affiche le paquet : une carte par ligne, avec son numéro.
+	 *
+	 * @return le paquet sous forme de texte
+	 */
+	public String toString() {
 		String res = "";
-		for (int i=0;i<this.cartes.length;i++){
-			res+=i+". "+"carte("+this.cartes[i].toString()+")\n";
+		// une ligne par carte : son numéro, puis la carte
+		for (int i = 0; i < this.cartes.length; i++) {
+			res += i + ". " + "carte(" + this.cartes[i].toString() + ")\n";
 		}
 		return res;
 	}
 	
-	//Méthode pour ajouter une carte au début de paquet
-	public void ajouterCarteDebut(Carte c){
-	Carte[] tab = new Carte[this.cartes.length+1];
-	for (int i=0;i<this.cartes.length;i++){
-		tab[i+1] = this.cartes[i];
-	}
-	tab[0]=c;
-	this.cartes=tab;
-	}
-	
-	//méthode pour ajouter une carte après/plus récemment que une carte de la frise
-	public Carte ajouterCarte(Carte c, int place){
-		Carte[] tab = new Carte[this.cartes.length+1];
-		//Vérifie que la place est dans la frise
-		if ((place>=this.cartes.length)||(place<0)){
+	/**
+	 * Ajoute une carte juste après la carte d'indice place.
+	 *
+	 * @param c     la carte à ajouter
+	 * @param place l'indice de la carte derrière laquelle on ajoute c
+	 * @return la carte qui était à cette place, ou null si la place n'existe pas
+	 */
+	public Carte ajouterCarte(Carte c, int place) {
+		// place hors du paquet : on ne fait rien
+		if ((place >= this.cartes.length) || (place < 0)) {
 			return null;
 		}
-		
-		//Copie du tableau précedant dans le  nouveau
-		for (int i=0;i<this.cartes.length;i++){
-			if (i==place){
-			tab[i]=this.cartes[i];
-			tab[i+1]=c;
-			}else{
-				if (i>place){
-					tab[i+1]=this.cartes[i];
-				}else{
-					tab[i]=this.cartes[i];
-				}	
-			
-			}
+		Carte[] tab = new Carte[this.cartes.length + 1];
+        // cartes jusqu'à place incluse, inchangées
+		for (int i = 0; i <= place; i++) {
+			tab[i] = this.cartes[i];
+		}
+		// c juste après place
+		tab[place + 1] = c;
+		// cartes suivantes, décalées d'une case
+		for (int i = place + 1; i < this.cartes.length; i++) {
+			tab[i + 1] = this.cartes[i];
 		}
 		Carte carte = this.cartes[place];
-		this.cartes=tab;
+		this.cartes = tab;
 		return carte;
 	}
 	
-	//Fonction pour piocher aléatoirement avec Random
+	/**
+	 * Retire une carte au hasard du paquet et la donne.
+	 *
+	 * @return la carte piochée, ou null si le paquet est vide
+	 */
 	public Carte piocherHasard(){
-		Random R = new Random();
-		int pioche = R.nextInt(this.cartes.length);
-		Carte cartePioché = this.retirerCarte(pioche);
-		return cartePioché;
+		if (this.cartes.length == 0){
+			return null;
+		}
+		Random r = new Random();
+		int pioche = r.nextInt(this.cartes.length);
+        return this.retirerCarte(pioche);
 	}
 	
 }

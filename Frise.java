@@ -94,11 +94,15 @@ class Frise{
 		// nouveau tableau, une case de plus
 		Carte[] tab = new Carte[this.cartes.length + 1];
 		// cartes avant pos
-		System.arraycopy(this.cartes, 0, tab, 0, pos);
+		for (int i = 0; i < pos; i++) {
+			tab[i] = this.cartes[i];
+		}
 		// c à sa place
 		tab[pos] = c;
 		// cartes après pos, décalées d'une case
-		System.arraycopy(this.cartes, pos, tab, pos + 1, this.cartes.length - pos);
+		for (int i = pos; i < this.cartes.length; i++) {
+			tab[i + 1] = this.cartes[i];
+		}
 		this.cartes = tab;
 	}
 	

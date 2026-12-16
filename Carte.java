@@ -1,55 +1,86 @@
-public class Carte{
+/**
+ * Carte du jeu Timeline : le nom d'un événement et sa date.
+ * Une carte est cachée (sans sa date) tant qu'on ne l'a pas rendue visible.
+ */
+public class Carte {
 	
-	//Initialisation des attributs d'un objet de type Carte
+	/** Nom de l'événement. */
 	private String nom;
+	/** Date de l'événement. */
 	private int date;
+	/** false : seul le nom est affiché, true : le nom et la date sont affichés. */
 	private boolean face;
 	
 	
-	//Constructeur de Carte a l'aide d'un String "<nom>:<date>"
-	public Carte(String carte){
+	/**
+	 * Crée une carte à partir d'un texte de la forme {@code nom:date}.
+	 * La carte est créée cachée.
+	 *
+	 * @param carte le texte {@code nom:date}, par exemple {@code "Révolution française:1789"}
+	 */
+	public Carte(String carte) {
+		// lecture du nom
 		this.nom = "";
 		int i = 0;
-		while ((i<carte.length())&&(carte.charAt(i)!=':')){
-			this.nom+=carte.charAt(i);
-			i+=1;
+		while ((i < carte.length()) && (carte.charAt(i) != ':')) {
+			this.nom += carte.charAt(i);
+			i += 1;
 		}
+		// lecture de la date
 		String nb = "";
-		if (carte.charAt(i)==':'){
-			i+=1;
+		// on saute le ':'
+		if (carte.charAt(i) == ':') {
+			i += 1;
 		}
-		while(i<carte.length()){
-			nb+=carte.charAt(i);
-			i+=1;
+		while(i < carte.length()) {
+			nb += carte.charAt(i);
+			i += 1;
 		}
+		// conversion du texte en nombre
 		this.date = Integer.parseInt(nb);
-		this.face = false;		//False est la face avec uniquement le nom de l'événement, true le nom et la date
+		// false est la face avec uniquement le nom de l'événement, true le nom et la date
+		this.face = false;
 	}
 	
-	//Méthode toString
-	public String toString(){
+	/**
+	 * Affiche la carte : {@code ??? -> nom} si elle est cachée,
+	 * {@code date -> nom} si elle est visible.
+	 *
+	 * @return la carte sous forme de texte
+	 */
+	public String toString() {
 		String res = "";
-		if (!this.face){
-			res+="??? -> "+this.nom;
-		}else{
-			res+=this.date+" -> "+this.nom;
+		// cachée : "???" à la place de la date, visible : la date
+		if (!this.face) {
+			res += "??? -> " + this.nom;
+		} else {
+			res += this.date + " -> " + this.nom;
 		}
 		return res;
 	}
 	
-	//méthode getNom
-	public String getNom(){
+	/**
+	 * Donne le nom de l'événement.
+	 *
+	 * @return le nom de l'événement
+	 */
+	public String getNom() {
 		return this.nom;
 	}
 	
-	//methode getDate
-	public int getDate(){
+	/**
+	 * Donne la date de l'événement.
+	 *
+	 * @return la date de l'événement
+	 */
+	public int getDate() {
 		return this.date;
 	}
 	
-	//Méthode pour mettre la carte du côté date+nom
-	public void setVisible(){
-		this.face=true;
+	/**
+	 * Rend la carte visible : sa date sera affichée avec son nom.
+	 */
+	public void setVisible() {
+		this.face = true;
 	}
 }
-			

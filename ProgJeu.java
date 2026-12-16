@@ -1,7 +1,16 @@
 import java.util.Scanner;
 
+/**
+ * Programme principal : une partie de Timeline en mode texte.
+ */
 public class ProgJeu {
 
+    /**
+     * Lance une partie. Le joueur choisit la taille de sa main,
+     * puis la carte à jouer et sa place dans la frise, jusqu'à la victoire ou la défaite.
+     *
+     * @param args args[0] : le chemin du fichier contenant les cartes
+     */
     public static void main(String[] args) {
 
         if (args.length == 0) {
@@ -17,15 +26,15 @@ public class ProgJeu {
 		
 		Jeu jeu = new Jeu(taille,cheminFichier);
 		
-		boolean VerifVictoire=jeu.verifVictoire();
-		boolean VerifDefaite=jeu.verifDefaite();
+		boolean VerifVictoire = jeu.verifVictoire();
+		boolean VerifDefaite = jeu.verifDefaite();
 		
 		
-		//Variable contenant l'affichage des encadré pour les frise et main du joueur
-		String afficheFrise = new String("------------\nFrise\n------------\n");
-		String afficheMain = new String("------------\nMain du joueur\n------------\n");
+		// Variable contenant l'affichage des encadrés pour les frise et main du joueur
+		String afficheFrise = "------------\nFrise\n------------\n";
+		String afficheMain = "------------\nMain du joueur\n------------\n";
 		
-		while((VerifDefaite!=true)&&(VerifVictoire!=true)){
+		while((!VerifDefaite) && (!VerifVictoire)) {
 			//Affichage de la frise et de la main
 			System.out.println(afficheFrise);
 			System.out.println(jeu.getFrise().toString());
@@ -33,11 +42,11 @@ public class ProgJeu {
 			System.out.println(jeu.getMainJoueur().toString());
 			
 			
-			//Demande quelle mpovement le joueur veut faire
+			// Demande quelle mouvement le joueur veut faire
 			System.out.println("Vous jouer quelle carte de votre main ?");
 			int posM = sc.nextInt();
 			
-			if ((posM < 0) || (posM >= jeu.getMainJoueur().getNbCartes())){
+			if ((posM < 0) || (posM >= jeu.getMainJoueur().getNbCartes())) {
 					System.out.println("Position invalide.");
 					continue;
 				}
@@ -45,51 +54,50 @@ public class ProgJeu {
 			Carte carteM = jeu.getMainJoueur().getCarte(posM);
 			System.out.println(carteM.toString());
 			
-			System.out.println("Derriere (Aprés/plus récemment) que quelle carte ?");
+			System.out.println("Derrière (Aprés/plus récemment) que quelle carte ?");
 			int posF = sc.nextInt();
-			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())){
+			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())) {
                 System.out.println("Position invalide.");
                 continue;
             }
 			String avant;
-			if (posF == -1){
+			if (posF == -1) {
 				avant = "(début de la frise)";
-			}else{
+			} else {
 				avant = jeu.getFrise().getCarte(posF).toString();
 			}
 			String apres;
-			if (posF + 1 >= jeu.getFrise().getNbCartes()){
+			if (posF + 1 >= jeu.getFrise().getNbCartes()) {
 				apres = "(fin de la frise)";
-			}else{
+			} else {
 				apres = jeu.getFrise().getCarte(posF + 1).toString();
 			}
 
 			System.out.println("Entre... \n" + avant + "\n" + apres + "\n");
 			
-			//Vérifie le mouvement 
-			if (jeu.getFrise().insererCarteApres(carteM,posF)){
-				System.out.println("!!! Une carte de placé !!!");
+			// Vérifie le mouvement
+			if (jeu.getFrise().insererCarteApres(carteM,posF)) {
+				System.out.println("!!! Une carte de placée !!!");
 				jeu.getMainJoueur().retirerCarte(posM);
-			}else{
+			} else {
 				System.out.println("Raté ! On repioche une carte et on défausse celle la !");
 				jeu.getMainJoueur().retirerCarte(posM);
-				if (jeu.getPioche().getNbCartes()>0){
+				if (jeu.getPioche().getNbCartes() > 0) {
 					jeu.getMainJoueur().ajouterCarteFin(jeu.getPioche().piocherHasard());
 				}
 			}
 			
-			//Vérification si le jeu est terminé ou non
-			VerifVictoire=jeu.verifVictoire();
-			VerifDefaite=jeu.verifDefaite();
+			// Vérification si le jeu est terminé ou non
+			VerifVictoire = jeu.verifVictoire();
+			VerifDefaite = jeu.verifDefaite();
 		}
 		
-		if (VerifVictoire){
+		if (VerifVictoire) {
 			System.out.println("Victoire !!!!!");
-		}else{
-			if (VerifDefaite){
+		} else {
+			if (VerifDefaite) {
 				System.out.println("Défaite, la pioche est vide...");
 			}
 		}
 	}
 }
-			

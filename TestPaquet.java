@@ -17,8 +17,7 @@ public class TestPaquet {
 	public static void main(String[] args) {
 		lancer(new TestPaquet(), args);
 	}
-	
-	// TODO ecrire tests
+
 	public void test1_constructeur() {
 		Paquet paquet = new Paquet();
 		assertEquals("paquet devrait avoir 0 carte", 0, paquet.getNbCartes());
@@ -67,7 +66,7 @@ public class TestPaquet {
 	 */
 	public void test5_ajoutCarteFin() {
 		Paquet p = new Paquet("../cartes/timeline.txt");
-		p.ajouterCarteFin(new Carte("Evenement test:2999"));
+		p.ajouterCarteFin(new Carte("Événement test:2999"));
 
 		assertEquals("paquet devrait avoir 61 cartes", 61, p.getNbCartes());
 		}
@@ -84,7 +83,7 @@ public class TestPaquet {
 		assertEquals("premiere carte date -9000", -9000, p.getCarte(0).getDate());
 		assertEquals("seconde carte date -548", -548, p.getCarte(1).getDate());
 			
-		// test carte retournee
+		// test carte retournée
 		assertEquals("carte retiree a pour date -200", -200, c.getDate());
   
 		
