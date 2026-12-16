@@ -16,7 +16,9 @@ class Paquet{
 	
 	}
 	
+	//constructeur a partir dui chemin d'un fichier
 	public Paquet(String cheminFichier){
+		//Récupere les données du fichier 
 		LectureFichier f = new LectureFichier(cheminFichier);
 		String[] tab = f.lireFichier();
 		
@@ -90,11 +92,10 @@ class Paquet{
 	
 	//Méthode toString
 	public String toString(){
-		String res = "----------------------------- \n";
+		String res = "";
 		for (int i=0;i<this.cartes.length;i++){
 			res+=i+". "+"carte("+this.cartes[i].toString()+")\n";
 		}
-		res +="-----------------------------";
 		return res;
 	}
 	
@@ -108,12 +109,15 @@ class Paquet{
 	this.cartes=tab;
 	}
 	
+	//méthode pour ajouter une carte après/plus récemment que une carte de la frise
 	public Carte ajouterCarte(Carte c, int place){
 		Carte[] tab = new Carte[this.cartes.length+1];
+		//Vérifie que la place est dans la frise
 		if ((place>=this.cartes.length)||(place<0)){
 			return null;
 		}
 		
+		//Copie du tableau précedant dans le  nouveau
 		for (int i=0;i<this.cartes.length;i++){
 			if (i==place){
 			tab[i]=this.cartes[i];
@@ -131,6 +135,8 @@ class Paquet{
 		this.cartes=tab;
 		return carte;
 	}
+	
+	//Fonction pour piocher aléatoirement avec Random
 	public Carte piocherHasard(){
 		Random R = new Random();
 		int pioche = R.nextInt(this.cartes.length);

@@ -3,6 +3,12 @@ class Jeu{
 	private Paquet Pioche;
 	private Frise FriseChrono;
 	
+	/**
+	 * Constructeur du Jeu a l'aide de la taille de la main 
+	 * et du chemin d'un fichier
+	 * @param TaiMain la taille de la main du joueur
+	 * @param Chemin Chemin du ficher des données des cartes
+	 */
 	public Jeu(int TaiMain,String Chemin){
 		this.Pioche = new Paquet(Chemin);
 		this.FriseChrono = new Frise();
@@ -16,6 +22,7 @@ class Jeu{
 		}
 	}
 	
+	//Fonction de vérification de victoire en regardant si la main est vide
 	public boolean verifVictoire(){
 		if (this.MainJoueur.getNbCartes() == 0){
 			return true;
@@ -24,6 +31,7 @@ class Jeu{
 		}
 	}
 	
+	//Fonction de vérification de défaite en regardant si la pioche est vide
 	public boolean verifDefaite(){
 		if (this.Pioche.getNbCartes() == 0){
 			return true;
@@ -32,10 +40,12 @@ class Jeu{
 		}
 	}
 	
+	//getter de la main du joueur
 	public Paquet getMainJoueur(){
 		return this.MainJoueur;
 	}
 	
+	//getter de la pioche
 	public Paquet getPioche(){
 		return this.Pioche;
 	}
