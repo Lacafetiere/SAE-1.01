@@ -51,7 +51,7 @@ class Frise{
 	public boolean insererCarteApres(Carte c, int place){
 		if (verifierCarteApres(c, place)){
 			Carte[] tab = new Carte[this.cartes.length+1];
-			// place -1 : c devient la première carte
+			// place -1 : c devient la première carte, permet de mettre une carte avant la premiere de la frise
 			if (place == -1) {
 				c.setVisible();
 				tab[0] = c;
@@ -84,22 +84,13 @@ class Frise{
 	 *
 	 * @param c la carte à ajouter
 	 */
-	public void ajouterCarteTrie(Carte c) {
-		// pos = nombre de cartes plus anciennes que c
-		c.setVisible();
-		int pos = 0;
-		while (pos < this.cartes.length && this.cartes[pos].getDate() < c.getDate()) {
-			pos++;
+	public void ajouterCarteTrie(Carte c){
+		boolean inseree = false;
+		int place = -1;
+		while((!inseree)&&(place<this.cartes.length)){
+			inseree = insererCarteApres(c,place);
+			place+=1;
 		}
-		// nouveau tableau, une case de plus
-		Carte[] tab = new Carte[this.cartes.length + 1];
-		// cartes avant pos
-		System.arraycopy(this.cartes, 0, tab, 0, pos);
-		// c à sa place
-		tab[pos] = c;
-		// cartes après pos, décalées d'une case
-		System.arraycopy(this.cartes, pos, tab, pos + 1, this.cartes.length - pos);
-		this.cartes = tab;
 	}
 	
 	/**
