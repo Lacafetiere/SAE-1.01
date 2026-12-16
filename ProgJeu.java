@@ -22,8 +22,8 @@ public class ProgJeu {
 		
 		
 		//Variable contenant l'affichage des encadré pour les frise et main du joueur
-		String afficheFrise = new String("------------\n		Frise		\n ------------\n");
-		String afficheMain = new String("------------\n		Main du joueur		\n ------------\n");
+		String afficheFrise = new String("------------\nFrise\n------------\n");
+		String afficheMain = new String("------------\nMain du joueur\n------------\n");
 		
 		while((VerifDefaite!=true)&&(VerifVictoire!=true)){
 			//Affichage de la frise et de la main
@@ -37,26 +37,45 @@ public class ProgJeu {
 			System.out.println("Vous jouer quelle carte de votre main ?");
 			int posM = sc.nextInt();
 			
+			if ((posM < 0) || (posM >= jeu.getMainJoueur().getNbCartes())){
+					System.out.println("Position invalide.");
+					continue;
+				}
+			
 			Carte carteM = jeu.getMainJoueur().getCarte(posM);
 			System.out.println(carteM.toString());
 			
 			System.out.println("Derriere (Aprés/plus récemment) que quelle carte ?");
 			int posF = sc.nextInt();
-			if (posF < -1 || posF >= jeu.getFrise().getNbCartes()) {
+			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())){
                 System.out.println("Position invalide.");
                 continue;
             }
-			Carte carteF1 = jeu.getFrise().getCarte(posF);
-			Carte carteF2 = jeu.getFrise().getCarte(posF+1);
-			System.out.println("Entre... \n"+carteF1.toString()+"\n"+carteF2.toString()+"\n");
+			String avant;
+			if (posF == -1){
+				avant = "(début de la frise)";
+			}else{
+				avant = jeu.getFrise().getCarte(posF).toString();
+			}
+			String apres;
+			if (posF + 1 >= jeu.getFrise().getNbCartes()){
+				apres = "(fin de la frise)";
+			}else{
+				apres = jeu.getFrise().getCarte(posF + 1).toString();
+			}
+
+			System.out.println("Entre... \n" + avant + "\n" + apres + "\n");
 			
 			//Vérifie le mouvement 
 			if (jeu.getFrise().insererCarteApres(carteM,posF)){
 				System.out.println("!!! Une carte de placé !!!");
+				jeu.getMainJoueur().retirerCarte(posM);
 			}else{
 				System.out.println("Raté ! On repioche une carte et on défausse celle la !");
 				jeu.getMainJoueur().retirerCarte(posM);
-				jeu.getMainJoueur().ajouterCarteFin(jeu.getPioche().piocherHasard());
+				if (jeu.getPioche().getNbCartes()>0){
+					jeu.getMainJoueur().ajouterCarteFin(jeu.getPioche().piocherHasard());
+				}
 			}
 			
 			//Vérification si le jeu est terminé ou non

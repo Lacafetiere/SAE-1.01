@@ -72,10 +72,10 @@ class Paquet{
 	*/
 	
 	public Carte retirerCarte(int place){
-		Carte[] tab = new Carte[this.cartes.length-1];
 		if ((place>=this.cartes.length)||(place<0)){
 			return null;
 		}
+		Carte[] tab = new Carte[this.cartes.length-1];
 		for (int i=0;i<this.cartes.length;i++){
 			if (i!=place){
 				if (i>place){
@@ -102,8 +102,8 @@ class Paquet{
 	//Méthode pour ajouter une carte au début de paquet
 	public void ajouterCarteDebut(Carte c){
 	Carte[] tab = new Carte[this.cartes.length+1];
-	for (int i=1;i<this.cartes.length;i++){
-		tab[i]=this.cartes[i];
+	for (int i=0;i<this.cartes.length;i++){
+		tab[i+1] = this.cartes[i];
 	}
 	tab[0]=c;
 	this.cartes=tab;
