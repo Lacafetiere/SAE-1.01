@@ -26,6 +26,8 @@ public class Carte {
 			this.nom += carte.charAt(i);
 			i += 1;
 		}
+		// on retire les espaces autour du nom (ex : "gomme :1770")
+		this.nom = this.nom.trim();
 		// lecture de la date
 		String nb = "";
 		// on saute le ':'

@@ -121,7 +121,7 @@ class Paquet {
 		String res = "";
 		// une ligne par carte : son numéro, puis la carte
 		for (int i = 0; i < this.cartes.length; i++) {
-			res += i + ". " + "carte(" + this.cartes[i].toString() + ")\n";
+			res += i + ". " + this.cartes[i].toString() + "\n";
 		}
 		return res;
 	}

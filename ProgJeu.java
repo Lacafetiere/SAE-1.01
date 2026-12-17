@@ -14,14 +14,14 @@ public class ProgJeu {
     public static void main(String[] args) {
 
         if (args.length == 0) {
-            System.out.println("Veuillez donner le chemin du fichier contenant les cartes apres le nom du programme (java JeuProg [chemin]).");
+            System.out.println("Veuillez donner le chemin du fichier contenant les cartes apres le nom du programme (java ProgJeu [chemin]).");
             return;
         }
 
         String cheminFichier = args[0];
 		
 		Scanner sc = new Scanner(System.in);
-		System.out.println("Quel est la taille de la main du joueur?");
+		System.out.print("Quelle est la taille de la main du joueur ? ");
 		int taille = sc.nextInt();
 		
 		Jeu jeu = new Jeu(taille,cheminFichier);
@@ -31,8 +31,8 @@ public class ProgJeu {
 		
 		
 		// Variable contenant l'affichage des encadrés pour les frise et main du joueur
-		String afficheFrise = "------------\nFrise\n------------\n";
-		String afficheMain = "------------\nMain du joueur\n------------\n";
+		String afficheFrise = "--------------\nfrise\n--------------";
+		String afficheMain = "--------------\nmain du joueur\n--------------";
 		
 		while((!VerifDefaite) && (!VerifVictoire)) {
 			//Affichage de la frise et de la main
@@ -43,7 +43,7 @@ public class ProgJeu {
 			
 			
 			// Demande quelle mouvement le joueur veut faire
-			System.out.println("Vous jouer quelle carte de votre main ?");
+			System.out.println("quelle carte de votre main ?");
 			int posM = sc.nextInt();
 			
 			if ((posM < 0) || (posM >= jeu.getMainJoueur().getNbCartes())) {
@@ -54,7 +54,7 @@ public class ProgJeu {
 			Carte carteM = jeu.getMainJoueur().getCarte(posM);
 			System.out.println(carteM.toString());
 			
-			System.out.println("Derrière (Aprés/plus récemment) que quelle carte ? (-1 pour ajouter au début de la frise)");
+			System.out.println("derriere quelle carte de la frise ? (-1 pour la poser en première position)");
 			int posF = sc.nextInt();
 			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())) {
                 System.out.println("Position invalide.");
@@ -73,14 +73,17 @@ public class ProgJeu {
 				apres = jeu.getFrise().getCarte(posF + 1).toString();
 			}
 
-			System.out.println("Entre... \n" + avant + "\n" + apres + "\n");
+			System.out.println("entre ....\n   - " + avant + "\n   - " + apres);
+			// la carte jouée est dévoilée, qu'elle soit bien placée ou non
+			carteM.setVisible();
+			System.out.println("- carte jouée : " + carteM.toString());
 			
 			// Vérifie le mouvement
 			if (jeu.getFrise().insererCarteApres(carteM,posF)) {
-				System.out.println("!!! Une carte de placée !!!");
+				System.out.println(" !!! Une carte de placée !!!\n");
 				jeu.getMainJoueur().retirerCarte(posM);
 			} else {
-				System.out.println("Raté ! On repioche une carte et on défausse celle la !");
+				System.out.println("Raté ! On repioche une carte et on défausse celle-là !\n");
 				jeu.getMainJoueur().retirerCarte(posM);
 				if (jeu.getPioche().getNbCartes() > 0) {
 					jeu.getMainJoueur().ajouterCarteFin(jeu.getPioche().piocherHasard());

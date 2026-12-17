@@ -17,8 +17,9 @@ class Frise{
 	/**
 	 * Vérifie, sans rien modifier, si c peut être placée juste après la carte d'indice place,
 	 * sans casser l'ordre chronologique
-	 * La carte doit être plus récente que la carte située à la place indiquée
-	 * et plus ancienne que la carte suivante (s'il y en a une).
+	 * La carte doit être au moins aussi récente que la carte située à la place indiquée
+	 * et au moins aussi ancienne que la carte suivante (s'il y en a une).
+	 * Deux cartes de même date sont donc acceptées l'une à côté de l'autre.
 	 *
 	 * @param c     la carte à insérer
 	 * @param place l'indice de la carte derrière laquelle on veut insérer c.
@@ -32,9 +33,9 @@ class Frise{
 			return false;
 		}
 		// Est-ce que c est plus récente que la carte à gauche ?
-		boolean apresGauche = (place == -1) || this.cartes[place].getDate() < c.getDate();
+		boolean apresGauche = (place == -1) || this.cartes[place].getDate() <= c.getDate();
 		// Est-ce que c est plus ancienne que la carte à droite ?
-		boolean avantDroite = (place == this.cartes.length - 1) || c.getDate() < this.cartes[place + 1].getDate();
+		boolean avantDroite = (place == this.cartes.length - 1) || c.getDate() <= this.cartes[place + 1].getDate();
 		return apresGauche && avantDroite;
 	}
 		
@@ -51,7 +52,7 @@ class Frise{
 	public boolean insererCarteApres(Carte c, int place){
 		if (verifierCarteApres(c, place)){
 			Carte[] tab = new Carte[this.cartes.length+1];
-			// place -1 : c devient la première carte, permet de mettre une carte avant la premiere de la frise
+			// place -1 : c devient la première carte, permet de mettre une carte avant la première de la frise
 			if (place == -1) {
 				c.setVisible();
 				tab[0] = c;
@@ -114,7 +115,7 @@ class Frise{
 	public String toString() {
 		String res = "";
 		for (int i=0;i<this.cartes.length;i++){
-			res+=i+". "+"carte("+this.cartes[i].toString()+")\n";
+			res+=i+". "+this.cartes[i].toString()+"\n";
 		}
 		return res;
 	}

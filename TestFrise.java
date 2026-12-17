@@ -3,7 +3,7 @@ import static libtest.OutilTest.assertEquals;
 import libtest.*;
 
 /**
- * classe de test qui permet de verifier que la classe Frise
+ * classe de test qui permet de vérifier que la classe Frise
  * fonctionne correctement
  */
 public class TestFrise {
@@ -14,7 +14,7 @@ public class TestFrise {
 	}
 
 	/**
-	 * methode de lancement des tests
+	 * méthode de lancement des tests
 	 * 
 	 * @param args
 	 */
@@ -99,7 +99,7 @@ public class TestFrise {
 		f.ajouterCarteTrie(carte(1000));
 		f.ajouterCarteTrie(carte(2000));
 
-		assertEquals("1000 ne peut pas aller après lui-même dans la frise", false, f.verifierCarteApres(carte(1000), 0));
+		assertEquals("1000 doit pouvoir aller après une autre carte de date 1000", true, f.verifierCarteApres(carte(1000), 0));
 	}
 
 	public void test11_insererCarteApres_accepte(){
