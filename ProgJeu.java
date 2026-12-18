@@ -14,7 +14,7 @@ public class ProgJeu {
     public static void main(String[] args) {
 
         if (args.length == 0) {
-            System.out.println("Veuillez donner le chemin du fichier contenant les cartes apres le nom du programme (java ProgJeu [chemin]).");
+            System.out.println("Veuillez donner le chemin du fichier contenant les cartes après le nom du programme (java ProgJeu [chemin]).");
             return;
         }
 
@@ -54,7 +54,7 @@ public class ProgJeu {
 			Carte carteM = jeu.getMainJoueur().getCarte(posM);
 			System.out.println(carteM.toString());
 			
-			System.out.println("derriere quelle carte de la frise ? (-1 pour la poser en première position)");
+			System.out.println("derrière quelle carte de la frise ? (-1 pour la poser en première position)");
 			int posF = sc.nextInt();
 			if ((posF < -1) || (posF >= jeu.getFrise().getNbCartes())) {
                 System.out.println("Position invalide.");
